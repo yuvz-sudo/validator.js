@@ -291,7 +291,7 @@ const validators = {
 
       let power = 0;
       for (let i = 0; i < 17; i++) {
-        power += parseInt(id17.charAt(i), 10) * parseInt(powers[i], 10);
+        power += Number.parseInt(id17.charAt(i), 10) * Number.parseInt(powers[i], 10);
       }
 
       let mod = power % 11;
