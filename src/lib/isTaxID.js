@@ -706,7 +706,7 @@ function itItCheck(tin) {
   // Calculate check character by adding up even and odd characters as numbers
   let checksum = 0;
   for (let i = 1; i < chars.length - 1; i += 2) {
-    let char_to_int = parseInt(chars[i], 10);
+    let char_to_int = Number.parseInt(chars[i], 10);
     if (isNaN(char_to_int)) {
       char_to_int = chars[i].charCodeAt(0) - 65;
     }
