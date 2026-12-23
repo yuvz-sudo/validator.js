@@ -799,7 +799,7 @@ function lvLvCheck(tin) {
     for (let i = 0; i < tin.length - 1; i++) {
       checksum -= Number.parseInt(tin[i], 10) * multip_lookup[i];
     }
-    return (parseInt(tin[10], 10) === ((checksum % 11) % 10));
+    return (Number.parseInt(tin[10], 10) === ((checksum % 11) % 10));
   }
   return true;
 }
