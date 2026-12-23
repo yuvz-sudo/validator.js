@@ -840,7 +840,7 @@ function mtMtCheck(tin) {
  * Verify TIN validity by calculating check (last) digit (variant of MOD 11)
  */
 function nlNlCheck(tin) {
-  return algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(a => parseInt(a, 10)), 9) % 11 === parseInt(tin[8], 10);
+  return algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(a => Number.parseInt(a, 10)), 9) % 11 === Number.parseInt(tin[8], 10);
 }
 
 /*
@@ -856,17 +856,17 @@ function plPlCheck(tin) {
     const lookup = [6, 5, 7, 2, 3, 4, 5, 6, 7];
     let checksum = 0;
     for (let i = 0; i < lookup.length; i++) {
-      checksum += parseInt(tin[i], 10) * lookup[i];
+      checksum += Number.parseInt(tin[i], 10) * lookup[i];
     }
     checksum %= 11;
     if (checksum === 10) { return false; }
-    return (checksum === parseInt(tin[9], 10));
+    return (checksum === Number.parseInt(tin[9], 10));
   }
 
   // PESEL
   // Extract full year using month
   let full_year = tin.slice(0, 2);
-  let month = parseInt(tin.slice(2, 4), 10);
+  let month = Number.parseInt(tin.slice(2, 4), 10);
   if (month > 80) {
     full_year = `18${full_year}`;
     month -= 80;
@@ -892,7 +892,7 @@ function plPlCheck(tin) {
   let checksum = 0;
   let multiplier = 1;
   for (let i = 0; i < tin.length - 1; i++) {
-    checksum += (parseInt(tin[i], 10) * multiplier) % 10;
+    checksum += (Number.parseInt(tin[i], 10) * multiplier) % 10;
     multiplier += 2;
     if (multiplier > 10) {
       multiplier = 1;
@@ -901,7 +901,7 @@ function plPlCheck(tin) {
     }
   }
   checksum = (10 - (checksum % 10)) % 10;
-  return checksum === parseInt(tin[10], 10);
+  return checksum === Number.parseInt(tin[10], 10);
 }
 
 /*
@@ -947,7 +947,7 @@ function validateCnpj(cnpj) {
   let remainder = sum % 11;
   let firstDV = remainder < 2 ? 0 : 11 - remainder;
 
-  if (firstDV !== parseInt(checkDigits.charAt(0), 10)) {
+  if (firstDV !== Number.parseInt(checkDigits.charAt(0), 10)) {
     return false;
   }
 
@@ -962,7 +962,7 @@ function validateCnpj(cnpj) {
   remainder = sum % 11;
   let secondDV = remainder < 2 ? 0 : 11 - remainder;
 
-  return secondDV === parseInt(checkDigits.charAt(1), 10);
+  return secondDV === Number.parseInt(checkDigits.charAt(1), 10);
 }
 
 function ptBrCheck(tin) {
@@ -987,16 +987,16 @@ function ptBrCheck(tin) {
       tin === '00000000000'
     ) return false;
 
-    for (let i = 1; i <= 9; i++) sum += parseInt(tin.substring(i - 1, i), 10) * (11 - i);
+    for (let i = 1; i <= 9; i++) sum += Number.parseInt(tin.substring(i - 1, i), 10) * (11 - i);
     remainder = (sum * 10) % 11;
     if (remainder === 10) remainder = 0;
-    if (remainder !== parseInt(tin.substring(9, 10), 10)) return false;
+    if (remainder !== Number.parseInt(tin.substring(9, 10), 10)) return false;
     sum = 0;
 
-    for (let i = 1; i <= 10; i++) sum += parseInt(tin.substring(i - 1, i), 10) * (12 - i);
+    for (let i = 1; i <= 10; i++) sum += Number.parseInt(tin.substring(i - 1, i), 10) * (12 - i);
     remainder = (sum * 10) % 11;
     if (remainder === 10) remainder = 0;
-    if (remainder !== parseInt(tin.substring(10, 11), 10)) return false;
+    if (remainder !== Number.parseInt(tin.substring(10, 11), 10)) return false;
 
     return true;
   }
@@ -1011,9 +1011,9 @@ function ptBrCheck(tin) {
  * Verify TIN validity by calculating check (last) digit (variant of MOD 11)
  */
 function ptPtCheck(tin) {
-  let checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(a => parseInt(a, 10)), 9) % 11);
-  if (checksum > 9) { return parseInt(tin[8], 10) === 0; }
-  return checksum === parseInt(tin[8], 10);
+  let checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(a => Number.parseInt(a, 10)), 9) % 11);
+  if (checksum > 9) { return Number.parseInt(tin[8], 10) === 0; }
+  return checksum === Number.parseInt(tin[8], 10);
 }
 
 /*
