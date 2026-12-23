@@ -102,7 +102,7 @@ function csCzCheck(tin) {
   tin = tin.replace(/\W/, '');
 
   // Extract full year from TIN length
-  let full_year = parseInt(tin.slice(0, 2), 10);
+  let full_year = Number.parseInt(tin.slice(0, 2), 10);
   if (tin.length === 10) {
     if (full_year < 54) {
       full_year = `20${full_year}`;
