@@ -860,7 +860,7 @@ function plPlCheck(tin) {
     }
     checksum %= 11;
     if (checksum === 10) { return false; }
-    return (checksum === parseInt(tin[9], 10));
+    return (checksum === Number.parseInt(tin[9], 10));
   }
 
   // PESEL
