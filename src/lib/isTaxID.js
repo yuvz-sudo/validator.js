@@ -302,7 +302,7 @@ function elCyCheck(tin) {
  */
 function elGrCheck(tin) {
   // split digits into an array for further processing
-  const digits = tin.split('').map(a => parseInt(a, 10));
+  const digits = tin.split('').map(a => Number.parseInt(a, 10));
 
   let checksum = 0;
   for (let i = 0; i < 8; i++) {
@@ -323,7 +323,7 @@ function elGrCheck(tin) {
  * Verify TIN validity by calculating check (second to last) character
  */
 function enIeCheck(tin) {
-  let checksum = algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(a => parseInt(a, 10)), 8);
+  let checksum = algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(a => Number.parseInt(a, 10)), 8);
   if (tin.length === 9 && tin[8] !== 'W') {
     checksum += (tin[8].charCodeAt(0) - 64) * 9;
   }
@@ -385,7 +385,7 @@ function enUsCheck(tin) {
 function esArCheck(tin) {
   let accum = 0;
   let digits = tin.split('');
-  let digit = parseInt(digits.pop(), 10);
+  let digit = Number.parseInt(digits.pop(), 10);
   for (let i = 0; i < digits.length; i++) {
     accum += digits[9 - i] * (2 + (i % 6));
   }
@@ -409,7 +409,7 @@ function esEsCheck(tin) {
   let chars = tin.toUpperCase().split('');
 
   // Replace initial letter if needed
-  if (isNaN(parseInt(chars[0], 10)) && chars.length > 1) {
+  if (Number.isNaN(Number.parseInt(chars[0], 10)) && chars.length > 1) {
     let lead_replace = 0;
     switch (chars[0]) {
       case 'Y':
@@ -431,7 +431,7 @@ function esEsCheck(tin) {
   // Calculate checksum and check according to lookup
   const lookup = ['T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F', 'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S', 'Q', 'V', 'H', 'L', 'C', 'K', 'E'];
   chars = chars.join('');
-  let checksum = (parseInt(chars.slice(0, 8), 10) % 23);
+  let checksum = (Number.parseInt(chars.slice(0, 8), 10) % 23);
   return chars[8] === lookup[checksum];
 }
 
@@ -464,7 +464,7 @@ function etEeCheck(tin) {
   if (!isDate(date, 'YYYY/MM/DD')) { return false; }
 
   // Split digits into an array for further processing
-  const digits = tin.split('').map(a => parseInt(a, 10));
+  const digits = tin.split('').map(a => Number.parseInt(a, 10));
   let checksum = 0;
   let weight = 1;
   // Multiply by weight and add to checksum
@@ -518,8 +518,8 @@ function fiFiCheck(tin) {
   if (!isDate(date, 'YYYY/MM/DD')) { return false; }
 
   // Calculate check character
-  let checksum = parseInt((tin.slice(0, 6) + tin.slice(7, 10)), 10) % 31;
-  if (checksum < 10) { return checksum === parseInt(tin.slice(10), 10); }
+  let checksum = Number.parseInt((tin.slice(0, 6) + tin.slice(7, 10)), 10) % 31;
+  if (checksum < 10) { return checksum === Number.parseInt(tin.slice(10), 10); }
 
   checksum -= 10;
   const letters_lookup = ['A', 'B', 'C', 'D', 'E', 'F', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y'];
@@ -539,10 +539,10 @@ function frBeCheck(tin) {
     if (!isDate(date, 'YY/MM/DD')) { return false; }
   }
 
-  let checksum = 97 - (parseInt(tin.slice(0, 9), 10) % 97);
-  const checkdigits = parseInt(tin.slice(9, 11), 10);
+  let checksum = 97 - (Number.parseInt(tin.slice(0, 9), 10) % 97);
+  const checkdigits = Number.parseInt(tin.slice(9, 11), 10);
   if (checksum !== checkdigits) {
-    checksum = 97 - (parseInt(`2${tin.slice(0, 9)}`, 10) % 97);
+    checksum = 97 - (Number.parseInt(`2${tin.slice(0, 9)}`, 10) % 97);
     if (checksum !== checkdigits) {
       return false;
     }
