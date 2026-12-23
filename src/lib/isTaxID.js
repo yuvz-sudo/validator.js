@@ -1076,7 +1076,7 @@ function skSkCheck(tin) {
     if (tin.slice(6) === '000') { return false; } // Three-zero serial not assigned before 1954
 
     // Extract full year from TIN length
-    let full_year = parseInt(tin.slice(0, 2), 10);
+    let full_year = Number.parseInt(tin.slice(0, 2), 10);
     if (full_year > 53) { return false; }
     if (full_year < 10) {
       full_year = `190${full_year}`;
