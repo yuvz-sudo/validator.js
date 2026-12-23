@@ -155,7 +155,7 @@ const validators = {
   },
   NO: (str) => {
     const sanitized = str.trim();
-    if (isNaN(Number(sanitized))) return false;
+    if (Number.isNaN(Number(sanitized))) return false;
     if (sanitized.length !== 11) return false;
     if (sanitized === '00000000000') return false;
 
