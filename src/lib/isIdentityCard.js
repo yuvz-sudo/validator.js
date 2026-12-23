@@ -177,7 +177,7 @@ const validators = {
     // validate check digit
     let sum = 0;
     for (let i = 0; i < 12; i++) {
-      sum += parseInt(str[i], 10) * (13 - i);
+      sum += Number.parseInt(str[i], 10) * (13 - i);
     }
     return str[12] === ((11 - (sum % 11)) % 10).toString();
   },
