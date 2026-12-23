@@ -214,7 +214,7 @@ function dkDkCheck(tin) {
   tin = tin.replace(/\W/, '');
 
   // Extract year, check if valid for given century digit and add century
-  let year = parseInt(tin.slice(4, 6), 10);
+  let year = Number.parseInt(tin.slice(4, 6), 10);
   const century_digit = tin.slice(6, 7);
   switch (century_digit) {
     case '0':
