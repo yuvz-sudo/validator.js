@@ -1051,7 +1051,7 @@ function roRoCheck(tin) {
     } else if (!isDate(date, 'YYYY/MM/DD')) { return false; }
 
     // Calculate check digit
-    const digits = tin.split('').map(a => parseInt(a, 10));
+    const digits = tin.split('').map(a => Number.parseInt(a, 10));
     const multipliers = [2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9];
     let checksum = 0;
     for (let i = 0; i < multipliers.length; i++) {
@@ -1076,7 +1076,7 @@ function skSkCheck(tin) {
     if (tin.slice(6) === '000') { return false; } // Three-zero serial not assigned before 1954
 
     // Extract full year from TIN length
-    let full_year = parseInt(tin.slice(0, 2), 10);
+    let full_year = Number.parseInt(tin.slice(0, 2), 10);
     if (full_year > 53) { return false; }
     if (full_year < 10) {
       full_year = `190${full_year}`;
@@ -1085,7 +1085,7 @@ function skSkCheck(tin) {
     }
 
     // Extract month from TIN and normalize
-    let month = parseInt(tin.slice(2, 4), 10);
+    let month = Number.parseInt(tin.slice(2, 4), 10);
     if (month > 50) {
       month -= 50;
     }
@@ -1104,9 +1104,9 @@ function skSkCheck(tin) {
  * Verify TIN validity by calculating check (last) digit (variant of MOD 11)
  */
 function slSiCheck(tin) {
-  let checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(a => parseInt(a, 10)), 8) % 11);
-  if (checksum === 10) { return parseInt(tin[7], 10) === 0; }
-  return checksum === parseInt(tin[7], 10);
+  let checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(a => Number.parseInt(a, 10)), 8) % 11);
+  if (checksum === 10) { return Number.parseInt(tin[7], 10) === 0; }
+  return checksum === Number.parseInt(tin[7], 10);
 }
 
 /*
@@ -1124,7 +1124,7 @@ function svSeCheck(tin) {
   // Extract date of birth
   let full_year = '';
   const month = tin_copy.slice(2, 4);
-  let day = parseInt(tin_copy.slice(4, 6), 10);
+  let day = Number.parseInt(tin_copy.slice(4, 6), 10);
   if (tin.length > 11) {
     full_year = tin.slice(0, 4);
   } else {
@@ -1133,17 +1133,17 @@ function svSeCheck(tin) {
       // Extract full year from centenarian symbol
       // Should work just fine until year 10000 or so
       let current_year = new Date().getFullYear().toString();
-      const current_century = parseInt(current_year.slice(0, 2), 10);
-      current_year = parseInt(current_year, 10);
+      const current_century = Number.parseInt(current_year.slice(0, 2), 10);
+      current_year = Number.parseInt(current_year, 10);
       if (tin[6] === '-') {
-        if (parseInt(`${current_century}${full_year}`, 10) > current_year) {
+        if (Number.parseInt(`${current_century}${full_year}`, 10) > current_year) {
           full_year = `${current_century - 1}${full_year}`;
         } else {
           full_year = `${current_century}${full_year}`;
         }
       } else {
         full_year = `${current_century - 1}${full_year}`;
-        if (current_year - parseInt(full_year, 10) < 100) { return false; }
+        if (current_year - Number.parseInt(full_year, 10) < 100) { return false; }
       }
     }
   }
@@ -1165,7 +1165,7 @@ function svSeCheck(tin) {
  */
 function ukUaCheck(tin) {
   // Calculate check digit
-  const digits = tin.split('').map(a => parseInt(a, 10));
+  const digits = tin.split('').map(a => Number.parseInt(a, 10));
   const multipliers = [-1, 5, 7, 9, 4, 6, 10, 5, 7];
   let checksum = 0;
   for (let i = 0; i < multipliers.length; i++) {
