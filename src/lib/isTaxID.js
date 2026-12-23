@@ -892,7 +892,7 @@ function plPlCheck(tin) {
   let checksum = 0;
   let multiplier = 1;
   for (let i = 0; i < tin.length - 1; i++) {
-    checksum += (parseInt(tin[i], 10) * multiplier) % 10;
+    checksum += (Number.parseInt(tin[i], 10) * multiplier) % 10;
     multiplier += 2;
     if (multiplier > 10) {
       multiplier = 1;
