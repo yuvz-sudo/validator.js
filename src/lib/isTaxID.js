@@ -518,7 +518,7 @@ function fiFiCheck(tin) {
   if (!isDate(date, 'YYYY/MM/DD')) { return false; }
 
   // Calculate check character
-  let checksum = parseInt((tin.slice(0, 6) + tin.slice(7, 10)), 10) % 31;
+  let checksum = Number.parseInt((tin.slice(0, 6) + tin.slice(7, 10)), 10) % 31;
   if (checksum < 10) { return checksum === parseInt(tin.slice(10), 10); }
 
   checksum -= 10;
