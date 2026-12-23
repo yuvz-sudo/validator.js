@@ -557,8 +557,8 @@ function frBeCheck(tin) {
  */
 function frFrCheck(tin) {
   tin = tin.replace(/\s/g, '');
-  const checksum = parseInt(tin.slice(0, 10), 10) % 511;
-  const checkdigits = parseInt(tin.slice(10, 13), 10);
+  const checksum = Number.parseInt(tin.slice(0, 10), 10) % 511;
+  const checkdigits = Number.parseInt(tin.slice(10, 13), 10);
   return checksum === checkdigits;
 }
 
@@ -594,7 +594,7 @@ function hrHrCheck(tin) {
  */
 function huHuCheck(tin) {
   // split digits into an array for further processing
-  const digits = tin.split('').map(a => parseInt(a, 10));
+  const digits = tin.split('').map(a => Number.parseInt(a, 10));
 
   let checksum = 8;
   for (let i = 1; i < 9; i++) {
@@ -696,7 +696,7 @@ function itItCheck(tin) {
   };
   let month = month_replace[chars[8]];
 
-  let day = parseInt(chars[9] + chars[10], 10);
+  let day = Number.parseInt(chars[9] + chars[10], 10);
   if (day > 40) { day -= 40; }
   if (day < 10) { day = `0${day}`; }
 
@@ -706,8 +706,8 @@ function itItCheck(tin) {
   // Calculate check character by adding up even and odd characters as numbers
   let checksum = 0;
   for (let i = 1; i < chars.length - 1; i += 2) {
-    let char_to_int = parseInt(chars[i], 10);
-    if (isNaN(char_to_int)) {
+    let char_to_int = Number.parseInt(chars[i], 10);
+    if (Number.isNaN(char_to_int)) {
       char_to_int = chars[i].charCodeAt(0) - 65;
     }
     checksum += char_to_int;
@@ -748,7 +748,7 @@ function itItCheck(tin) {
     if (chars[i] in odd_convert) {
       char_to_int = odd_convert[chars[i]];
     } else {
-      let multiplier = parseInt(chars[i], 10);
+      let multiplier = Number.parseInt(chars[i], 10);
       char_to_int = (2 * multiplier) + 1;
       if (multiplier > 4) {
         char_to_int += 2;
@@ -797,9 +797,9 @@ function lvLvCheck(tin) {
     let checksum = 1101;
     const multip_lookup = [1, 6, 3, 7, 9, 10, 5, 8, 4, 2];
     for (let i = 0; i < tin.length - 1; i++) {
-      checksum -= parseInt(tin[i], 10) * multip_lookup[i];
+      checksum -= Number.parseInt(tin[i], 10) * multip_lookup[i];
     }
-    return (parseInt(tin[10], 10) === ((checksum % 11) % 10));
+    return (Number.parseInt(tin[10], 10) === ((checksum % 11) % 10));
   }
   return true;
 }
@@ -820,12 +820,12 @@ function mtMtCheck(tin) {
     switch (tin[7]) {
       case 'A':
       case 'P':
-        if (parseInt(chars[6], 10) === 0) { return false; }
+        if (Number.parseInt(chars[6], 10) === 0) { return false; }
         break;
       default: {
-        const first_part = parseInt(chars.join('').slice(0, 5), 10);
+        const first_part = Number.parseInt(chars.join('').slice(0, 5), 10);
         if (first_part > 32000) { return false; }
-        const second_part = parseInt(chars.join('').slice(5, 7), 10);
+        const second_part = Number.parseInt(chars.join('').slice(5, 7), 10);
         if (first_part === second_part) { return false; }
       }
     }
