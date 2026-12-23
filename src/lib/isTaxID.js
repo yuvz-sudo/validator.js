@@ -33,7 +33,7 @@ import isDate from './isDate';
 function bgBgCheck(tin) {
   // Extract full year, normalize month and check birth date validity
   let century_year = tin.slice(0, 2);
-  let month = parseInt(tin.slice(2, 4), 10);
+  let month = Number.parseInt(tin.slice(2, 4), 10);
   if (month > 40) {
     month -= 40;
     century_year = `20${century_year}`;
