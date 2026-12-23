@@ -1143,7 +1143,7 @@ function svSeCheck(tin) {
         }
       } else {
         full_year = `${current_century - 1}${full_year}`;
-        if (current_year - parseInt(full_year, 10) < 100) { return false; }
+        if (current_year - Number.parseInt(full_year, 10) < 100) { return false; }
       }
     }
   }
