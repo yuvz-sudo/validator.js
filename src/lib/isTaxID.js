@@ -557,7 +557,7 @@ function frBeCheck(tin) {
  */
 function frFrCheck(tin) {
   tin = tin.replace(/\s/g, '');
-  const checksum = parseInt(tin.slice(0, 10), 10) % 511;
+  const checksum = Number.parseInt(tin.slice(0, 10), 10) % 511;
   const checkdigits = parseInt(tin.slice(10, 13), 10);
   return checksum === checkdigits;
 }
