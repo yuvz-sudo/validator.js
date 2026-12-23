@@ -519,7 +519,7 @@ function fiFiCheck(tin) {
 
   // Calculate check character
   let checksum = Number.parseInt((tin.slice(0, 6) + tin.slice(7, 10)), 10) % 31;
-  if (checksum < 10) { return checksum === parseInt(tin.slice(10), 10); }
+  if (checksum < 10) { return checksum === Number.parseInt(tin.slice(10), 10); }
 
   checksum -= 10;
   const letters_lookup = ['A', 'B', 'C', 'D', 'E', 'F', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y'];
