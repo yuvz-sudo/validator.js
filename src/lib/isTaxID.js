@@ -1085,7 +1085,7 @@ function skSkCheck(tin) {
     }
 
     // Extract month from TIN and normalize
-    let month = parseInt(tin.slice(2, 4), 10);
+    let month = Number.parseInt(tin.slice(2, 4), 10);
     if (month > 50) {
       month -= 50;
     }
