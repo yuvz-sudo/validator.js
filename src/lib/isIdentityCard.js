@@ -135,11 +135,11 @@ const validators = {
 
     if (Number.parseInt(str.slice(3, 9), 10) === 0) return false;
 
-    const lastNumber = parseInt(str.slice(9, 10), 10);
+    const lastNumber = Number.parseInt(str.slice(9, 10), 10);
     let sum = 0;
 
     for (let i = 0; i < 9; i++) {
-      sum += parseInt(str.slice(i, i + 1), 10) * (10 - i);
+      sum += Number.parseInt(str.slice(i, i + 1), 10) * (10 - i);
     }
 
     sum %= 11;
