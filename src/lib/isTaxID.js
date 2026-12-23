@@ -866,7 +866,7 @@ function plPlCheck(tin) {
   // PESEL
   // Extract full year using month
   let full_year = tin.slice(0, 2);
-  let month = parseInt(tin.slice(2, 4), 10);
+  let month = Number.parseInt(tin.slice(2, 4), 10);
   if (month > 80) {
     full_year = `18${full_year}`;
     month -= 80;
