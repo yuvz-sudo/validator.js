@@ -696,7 +696,7 @@ function itItCheck(tin) {
   };
   let month = month_replace[chars[8]];
 
-  let day = parseInt(chars[9] + chars[10], 10);
+  let day = Number.parseInt(chars[9] + chars[10], 10);
   if (day > 40) { day -= 40; }
   if (day < 10) { day = `0${day}`; }
 
