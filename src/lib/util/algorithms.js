@@ -36,7 +36,7 @@ export function luhnCheck(str) {
         checksum += product;
       }
     } else {
-      checksum += parseInt(str[i], 10);
+      checksum += Number.parseInt(str[i], 10);
     }
     second = !second;
   }
