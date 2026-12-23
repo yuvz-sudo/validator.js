@@ -302,7 +302,7 @@ function elCyCheck(tin) {
  */
 function elGrCheck(tin) {
   // split digits into an array for further processing
-  const digits = tin.split('').map(a => parseInt(a, 10));
+  const digits = tin.split('').map(a => Number.parseInt(a, 10));
 
   let checksum = 0;
   for (let i = 0; i < 8; i++) {
