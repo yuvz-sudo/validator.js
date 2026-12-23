@@ -1104,9 +1104,9 @@ function skSkCheck(tin) {
  * Verify TIN validity by calculating check (last) digit (variant of MOD 11)
  */
 function slSiCheck(tin) {
-  let checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(a => parseInt(a, 10)), 8) % 11);
-  if (checksum === 10) { return parseInt(tin[7], 10) === 0; }
-  return checksum === parseInt(tin[7], 10);
+  let checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 7).map(a => Number.parseInt(a, 10)), 8) % 11);
+  if (checksum === 10) { return Number.parseInt(tin[7], 10) === 0; }
+  return checksum === Number.parseInt(tin[7], 10);
 }
 
 /*
