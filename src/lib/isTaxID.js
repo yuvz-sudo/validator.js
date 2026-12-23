@@ -1011,9 +1011,9 @@ function ptBrCheck(tin) {
  * Verify TIN validity by calculating check (last) digit (variant of MOD 11)
  */
 function ptPtCheck(tin) {
-  let checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(a => parseInt(a, 10)), 9) % 11);
-  if (checksum > 9) { return parseInt(tin[8], 10) === 0; }
-  return checksum === parseInt(tin[8], 10);
+  let checksum = 11 - (algorithms.reverseMultiplyAndSum(tin.split('').slice(0, 8).map(a => Number.parseInt(a, 10)), 9) % 11);
+  if (checksum > 9) { return Number.parseInt(tin[8], 10) === 0; }
+  return checksum === Number.parseInt(tin[8], 10);
 }
 
 /*
