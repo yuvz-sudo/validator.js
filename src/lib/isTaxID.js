@@ -1051,7 +1051,7 @@ function roRoCheck(tin) {
     } else if (!isDate(date, 'YYYY/MM/DD')) { return false; }
 
     // Calculate check digit
-    const digits = tin.split('').map(a => parseInt(a, 10));
+    const digits = tin.split('').map(a => Number.parseInt(a, 10));
     const multipliers = [2, 7, 9, 1, 4, 6, 3, 5, 8, 2, 7, 9];
     let checksum = 0;
     for (let i = 0; i < multipliers.length; i++) {
