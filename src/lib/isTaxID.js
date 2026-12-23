@@ -748,7 +748,7 @@ function itItCheck(tin) {
     if (chars[i] in odd_convert) {
       char_to_int = odd_convert[chars[i]];
     } else {
-      let multiplier = parseInt(chars[i], 10);
+      let multiplier = Number.parseInt(chars[i], 10);
       char_to_int = (2 * multiplier) + 1;
       if (multiplier > 4) {
         char_to_int += 2;
