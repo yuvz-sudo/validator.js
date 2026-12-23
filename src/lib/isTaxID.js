@@ -48,7 +48,7 @@ function bgBgCheck(tin) {
   if (!isDate(date, 'YYYY/MM/DD')) { return false; }
 
   // split digits into an array for further processing
-  const digits = tin.split('').map(a => parseInt(a, 10));
+  const digits = tin.split('').map(a => Number.parseInt(a, 10));
 
   // Calculate checksum by multiplying digits with fixed values
   const multip_lookup = [2, 4, 8, 5, 10, 9, 7, 3, 6];
