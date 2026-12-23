@@ -856,7 +856,7 @@ function plPlCheck(tin) {
     const lookup = [6, 5, 7, 2, 3, 4, 5, 6, 7];
     let checksum = 0;
     for (let i = 0; i < lookup.length; i++) {
-      checksum += parseInt(tin[i], 10) * lookup[i];
+      checksum += Number.parseInt(tin[i], 10) * lookup[i];
     }
     checksum %= 11;
     if (checksum === 10) { return false; }
