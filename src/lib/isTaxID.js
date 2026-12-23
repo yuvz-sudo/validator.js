@@ -539,10 +539,10 @@ function frBeCheck(tin) {
     if (!isDate(date, 'YY/MM/DD')) { return false; }
   }
 
-  let checksum = 97 - (parseInt(tin.slice(0, 9), 10) % 97);
-  const checkdigits = parseInt(tin.slice(9, 11), 10);
+  let checksum = 97 - (Number.parseInt(tin.slice(0, 9), 10) % 97);
+  const checkdigits = Number.parseInt(tin.slice(9, 11), 10);
   if (checksum !== checkdigits) {
-    checksum = 97 - (parseInt(`2${tin.slice(0, 9)}`, 10) % 97);
+    checksum = 97 - (Number.parseInt(`2${tin.slice(0, 9)}`, 10) % 97);
     if (checksum !== checkdigits) {
       return false;
     }
