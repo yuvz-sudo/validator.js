@@ -1124,7 +1124,7 @@ function svSeCheck(tin) {
   // Extract date of birth
   let full_year = '';
   const month = tin_copy.slice(2, 4);
-  let day = parseInt(tin_copy.slice(4, 6), 10);
+  let day = Number.parseInt(tin_copy.slice(4, 6), 10);
   if (tin.length > 11) {
     full_year = tin.slice(0, 4);
   } else {
