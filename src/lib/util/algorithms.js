@@ -28,7 +28,7 @@ export function luhnCheck(str) {
   let second = false;
   for (let i = str.length - 1; i >= 0; i--) {
     if (second) {
-      const product = parseInt(str[i], 10) * 2;
+      const product = Number.parseInt(str[i], 10) * 2;
       if (product > 9) {
         // sum digits of product and add to checksum
         checksum += product.toString().split('').map(a => parseInt(a, 10)).reduce((a, b) => a + b, 0);
