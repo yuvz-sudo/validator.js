@@ -129,7 +129,7 @@ function csCzCheck(tin) {
   }
   if (month > 20) {
     // Month-plus-twenty was only introduced in 2004
-    if (parseInt(full_year, 10) < 2004) { return false; }
+    if (Number.parseInt(full_year, 10) < 2004) { return false; }
     month -= 20;
   }
   if (month < 10) { month = `0${month}`; }
