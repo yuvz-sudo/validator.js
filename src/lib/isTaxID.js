@@ -820,12 +820,12 @@ function mtMtCheck(tin) {
     switch (tin[7]) {
       case 'A':
       case 'P':
-        if (parseInt(chars[6], 10) === 0) { return false; }
+        if (Number.parseInt(chars[6], 10) === 0) { return false; }
         break;
       default: {
-        const first_part = parseInt(chars.join('').slice(0, 5), 10);
+        const first_part = Number.parseInt(chars.join('').slice(0, 5), 10);
         if (first_part > 32000) { return false; }
-        const second_part = parseInt(chars.join('').slice(5, 7), 10);
+        const second_part = Number.parseInt(chars.join('').slice(5, 7), 10);
         if (first_part === second_part) { return false; }
       }
     }
