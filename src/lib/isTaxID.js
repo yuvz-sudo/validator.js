@@ -248,7 +248,7 @@ function dkDkCheck(tin) {
   if (!isDate(date, 'YYYY/MM/DD')) { return false; }
 
   // Split digits into an array for further processing
-  const digits = tin.split('').map(a => parseInt(a, 10));
+  const digits = tin.split('').map(a => Number.parseInt(a, 10));
   let checksum = 0;
   let weight = 4;
   // Multiply by weight and add to checksum
