@@ -901,7 +901,7 @@ function plPlCheck(tin) {
     }
   }
   checksum = (10 - (checksum % 10)) % 10;
-  return checksum === parseInt(tin[10], 10);
+  return checksum === Number.parseInt(tin[10], 10);
 }
 
 /*
