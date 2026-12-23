@@ -30,7 +30,7 @@ export default function isIMEI(str, options) {
 
   for (let i = 0; i < l; i++) {
     const digit = str.substring(l - i - 1, l - i);
-    const tp = parseInt(digit, 10) * mul;
+    const tp = Number.parseInt(digit, 10) * mul;
     if (tp >= 10) {
       sum += (tp % 10) + 1;
     } else {
