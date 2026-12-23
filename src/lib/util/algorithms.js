@@ -36,7 +36,7 @@ export function luhnCheck(str) {
         checksum += product;
       }
     } else {
-      checksum += parseInt(str[i], 10);
+      checksum += Number.parseInt(str[i], 10);
     }
     second = !second;
   }
@@ -91,7 +91,7 @@ export function verhoeffCheck(str) {
   const str_copy = str.split('').reverse().join('');
   let checksum = 0;
   for (let i = 0; i < str_copy.length; i++) {
-    checksum = d_table[checksum][p_table[i % 8][parseInt(str_copy[i], 10)]];
+    checksum = d_table[checksum][p_table[i % 8][Number.parseInt(str_copy[i], 10)]];
   }
   return checksum === 0;
 }
