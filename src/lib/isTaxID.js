@@ -1133,7 +1133,7 @@ function svSeCheck(tin) {
       // Extract full year from centenarian symbol
       // Should work just fine until year 10000 or so
       let current_year = new Date().getFullYear().toString();
-      const current_century = parseInt(current_year.slice(0, 2), 10);
+      const current_century = Number.parseInt(current_year.slice(0, 2), 10);
       current_year = parseInt(current_year, 10);
       if (tin[6] === '-') {
         if (parseInt(`${current_century}${full_year}`, 10) > current_year) {
