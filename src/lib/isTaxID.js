@@ -409,7 +409,7 @@ function esEsCheck(tin) {
   let chars = tin.toUpperCase().split('');
 
   // Replace initial letter if needed
-  if (isNaN(parseInt(chars[0], 10)) && chars.length > 1) {
+  if (isNaN(Number.parseInt(chars[0], 10)) && chars.length > 1) {
     let lead_replace = 0;
     switch (chars[0]) {
       case 'Y':
