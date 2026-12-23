@@ -43,7 +43,7 @@ export default function isIMEI(str, options) {
     }
   }
   const chk = ((10 - (sum % 10)) % 10);
-  if (chk !== parseInt(str.substring(14, 15), 10)) {
+  if (chk !== Number.parseInt(str.substring(14, 15), 10)) {
     return false;
   }
   return true;
