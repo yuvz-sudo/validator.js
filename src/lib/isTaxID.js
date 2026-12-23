@@ -431,7 +431,7 @@ function esEsCheck(tin) {
   // Calculate checksum and check according to lookup
   const lookup = ['T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F', 'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S', 'Q', 'V', 'H', 'L', 'C', 'K', 'E'];
   chars = chars.join('');
-  let checksum = (parseInt(chars.slice(0, 8), 10) % 23);
+  let checksum = (Number.parseInt(chars.slice(0, 8), 10) % 23);
   return chars[8] === lookup[checksum];
 }
 
