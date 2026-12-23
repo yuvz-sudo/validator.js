@@ -271,7 +271,7 @@ function dkDkCheck(tin) {
  */
 function elCyCheck(tin) {
   // split digits into an array for further processing
-  const digits = tin.slice(0, 8).split('').map(a => parseInt(a, 10));
+  const digits = tin.slice(0, 8).split('').map(a => Number.parseInt(a, 10));
 
   let checksum = 0;
   // add digits in even places
