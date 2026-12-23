@@ -594,7 +594,7 @@ function hrHrCheck(tin) {
  */
 function huHuCheck(tin) {
   // split digits into an array for further processing
-  const digits = tin.split('').map(a => parseInt(a, 10));
+  const digits = tin.split('').map(a => Number.parseInt(a, 10));
 
   let checksum = 8;
   for (let i = 1; i < 9; i++) {
